@@ -217,7 +217,7 @@
           showWeChatTip(id);
         });
       } else if (l.icon === 'document') {
-        a.setAttribute('download', '');
+        if (/\.pdf$/i.test(l.href)) a.setAttribute('download', '');
         a.target = '_blank';
         a.rel = 'noopener';
       } else {

@@ -139,6 +139,6 @@ window.SITE_DATA = {
     { label: "邮箱 · 1927170154@qq.com", href: "mailto:1927170154@qq.com",                   icon: "mail" },
     { label: "微信 · z1927170154",        href: "#",                                            icon: "wechat" },
     { label: "GitHub",                    href: "https://github.com/ziyange",                    icon: "github" },
-    { label: "下载简历 PDF",              href: "张子扬 18010535062 简历 .pdf",                  icon: "document" }
+    { label: "查看 PDF 简历",             href: "resume.html",                                    icon: "document" }
   ]
 };

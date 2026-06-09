@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>张子扬18010535062简历</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #11110f;
+      background: #f4f2ec;
+    }
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px clamp(16px, 3vw, 28px);
+      background: rgba(251, 250, 246, .92);
+      border-bottom: 1px solid #e5e1d7;
+      backdrop-filter: blur(14px);
+    }
+    .title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 8px 14px;
+      border: 1px solid #cfc9bc;
+      border-radius: 8px;
+      color: #11110f;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn--primary {
+      color: #fff;
+      background: #11110f;
+      border-color: #11110f;
+    }
+    .viewer {
+      width: 100%;
+      height: 100vh;
+      padding-top: 61px;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #d9d7d0;
+    }
+    @media (max-width: 560px) {
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .actions { justify-content: space-between; }
+      .viewer { padding-top: 111px; }
+      .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <h1 class="title">张子扬18010535062简历</h1>
+    <nav class="actions" aria-label="简历操作">
+      <a class="btn" href="index.html">返回主页</a>
+      <a class="btn btn--primary" href="assets/resume/张子扬18010535062简历.pdf" download>下载 PDF</a>
+    </nav>
+  </header>
+  <main class="viewer">
+    <iframe src="assets/resume/张子扬18010535062简历.pdf" title="张子扬18010535062简历 PDF"></iframe>
+  </main>
+</body>
+</html>
