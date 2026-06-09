@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+
+  <title>ziyange的主页</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <meta name="description" content="张子扬的个人主页。AI 智能体研发、全栈工程与 FDE 实践——让 Agent 走进业务现场。" />
+  <meta name="author" content="张子扬" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ziyange的主页" />
+  <meta property="og:description" content="AI 智能体研发、全栈工程与 FDE 实践——让 Agent 走进业务现场。" />
+  <meta property="og:image" content="assets/images/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline script to prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+
+<body>
+  <!-- Decorative grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Top navigation -->
+  <header class="nav" role="banner">
+    <div
+      class="nav__brand reveal"
+      data-reveal-delay="0"
+    >
+      <span class="nav__avatar">
+        <img
+          src="assets/images/avatar-anime.webp"
+          alt="子扬"
+        />
+      </span>
+      <span class="nav__brand-text">
+        <span class="nav__brand-name">ziyange</span>
+        <span class="nav__brand-sub">子扬</span>
+      </span>
+    </div>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about" class="nav__link reveal" data-reveal-delay="100">关于</a>
+      <a href="#work" class="nav__link reveal" data-reveal-delay="150">经历</a>
+      <a href="#projects" class="nav__link reveal" data-reveal-delay="200">项目</a>
+      <a href="#skills" class="nav__link reveal" data-reveal-delay="250">技能</a>
+    </nav>
+
+    <button
+      class="theme-toggle reveal"
+      data-reveal-delay="300"
+      type="button"
+      aria-label="Toggle color theme"
+      data-theme-toggle
+    >
+      <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+      </svg>
+      <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ─────────── HERO ─────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow reveal" data-reveal-delay="100">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        <span data-bind="profile.name">张子扬</span>
+      </p>
+
+      <h1 class="hero__title hero__title--sm reveal" data-reveal-delay="200" id="hero-title">
+        <span class="line"><em>AI 智能体</em>工程师</span>
+        <span class="line">把智能体送进真实业务</span>
+      </h1>
+
+      <p class="hero__meta reveal" data-reveal-delay="500">
+        <span data-bind="profile.role">AI 智能体研发工程师 · Agent 工程师</span>
+        <span class="hero__sep" aria-hidden="true">/</span>
+        <span data-bind="profile.education">莆田学院 · 智能科学与技术</span>
+        <span class="hero__sep" aria-hidden="true">/</span>
+        <span data-bind="profile.location">成都 · 四川</span>
+      </p>
+
+      <div class="hero__contact reveal" data-reveal-delay="600">
+        <p class="hero__contact-lede">
+          欢迎聊聊产品、工程、AI 智能体，或任何有意思的问题
+        </p>
+        <ul class="hero__contact-list" data-render="links-hero"></ul>
+      </div>
+
+      <div class="hero__scroll reveal" data-reveal-delay="800" aria-hidden="true">
+        <span>向下滚动</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ─────────── ABOUT ─────────── -->
+    <section id="about" class="section section--about" aria-labelledby="about-title">
+      <header class="section__head">
+        <span class="section__num">01</span>
+        <h2 class="section__title" id="about-title">关于</h2>
+      </header>
+
+      <div class="about__grid">
+        <p class="about__lede reveal" data-bind="profile.intro">
+          我擅长把模糊的业务需求拆成可执行的 AI 工作流：先理解真实场景里的角色、数据和约束，再用 Agent 编排、RAG、工具调用与系统集成把流程跑起来。相比只做模型调用，我更关注交付闭环，能在产品、工程和客户现场之间快速切换，把想法落成能被业务使用的版本。
+        </p>
+
+        <aside class="about__principles reveal" data-reveal-delay="150" aria-label="工作方式">
+          <h3 class="about__principles-title">How I work · 工作方式</h3>
+          <ul class="principles">
+            <li><span class="principles__dot"></span> 智能体优先：用 LangGraph 拆解与编排，让 Agent 替我跑流程</li>
+            <li><span class="principles__dot"></span> AI 辅助开发：Claude / Codex / Antigravity 提速每一个环节</li>
+            <li><span class="principles__dot"></span> 端到端负责：从需求识别到模型搭建与系统集成，全程兜底</li>
+            <li><span class="principles__dot"></span> FDE 实践：走到客户业务现场做实时建模，把"业务语言"翻译给 Agent</li>
+          </ul>
+        </aside>
+      </div>
+
+      <ul class="about__edu reveal" data-reveal-delay="200" aria-label="教育背景">
+        <li class="edu-stat">
+          <span class="edu-stat__num">Top 10%</span>
+          <span class="edu-stat__label">三年综测排名</span>
+        </li>
+        <li class="edu-stat">
+          <span class="edu-stat__num">×2</span>
+          <span class="edu-stat__label">校一等奖学金</span>
+        </li>
+        <li class="edu-stat">
+          <span class="edu-stat__num">智能科学与技术</span>
+          <span class="edu-stat__label">莆田学院 · 本科 · 2021—2025 · 人工智能</span>
+        </li>
+        <li class="edu-stat">
+          <span class="edu-stat__num">+4</span>
+          <span class="edu-stat__label">校优秀干部 / 三好 / 共青团员</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ─────────── WORK (EXPERIENCE) ─────────── -->
+    <section id="work" class="section section--work" aria-labelledby="work-title">
+      <header class="section__head">
+        <span class="section__num">02</span>
+        <h2 class="section__title" id="work-title">近期经历</h2>
+      </header>
+
+      <ol class="timeline" data-render="experiences"></ol>
+
+      <button class="btn btn--text" type="button" data-toggle="more-work" hidden>
+        <span data-show>展开全部</span>
+        <span data-hide hidden>收起</span>
+      </button>
+    </section>
+
+    <!-- ─────────── PROJECTS ─────────── -->
+    <section id="projects" class="section section--projects" aria-labelledby="projects-title">
+      <header class="section__head">
+        <span class="section__num">03</span>
+        <h2 class="section__title" id="projects-title">项目</h2>
+        <p class="section__sub">一些构建、踩坑、重写的故事</p>
+      </header>
+
+      <div class="projects__grid" data-render="projects"></div>
+    </section>
+
+    <!-- ─────────── SKILLS ─────────── -->
+    <section id="skills" class="section section--skills" aria-labelledby="skills-title">
+      <header class="section__head">
+        <span class="section__num">04</span>
+        <h2 class="section__title" id="skills-title">技能栈 & 工具</h2>
+      </header>
+
+      <div class="skills" data-render="skills"></div>
+    </section>
+
+    <!-- ─────────── CONTACT (merged into hero) ─────────── -->
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__row">
+      <p class="footer__copy">
+        <span>© <span data-current-year>2026</span> </span>
+        <span data-bind="profile.name">张子扬</span>.
+        <span class="footer__muted">Hand-coded with care · 精心手作</span>
+      </p>
+      <a href="#top" class="footer__top" aria-label="回到顶部">
+        回到顶部
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Project expand template -->
+  <template id="tpl-project">
+    <article class="project reveal" data-project>
+      <button class="project__head" type="button" data-project-toggle aria-expanded="false">
+        <div class="project__head-text">
+          <h3 class="project__title" data-bind="title"></h3>
+          <p class="project__summary" data-bind="summary"></p>
+        </div>
+        <div class="project__head-meta">
+          <ul class="tags" data-bind-list="stack"></ul>
+          <span class="project__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </button>
+
+      <div class="project__body" data-project-body>
+        <div class="project__body-inner">
+          <p class="project__desc" data-bind="description"></p>
+          <ul class="project__bullets" data-bind-list="bullets"></ul>
+          <div class="project__actions" data-bind-html="actions"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

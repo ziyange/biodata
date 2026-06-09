@@ -1,0 +1,127 @@
+/* ============================================================
+   tokens.css — Design system variables
+   ------------------------------------------------------------
+   All visual constants live here. Avoid hard-coding values
+   in component files; reference these tokens instead.
+   ============================================================ */
+
+:root {
+  /* ── Color: Light theme (default) ─────────────────────── */
+  --bg:           #fbfaf6;   /* warm paper */
+  --bg-alt:       #f0eee7;   /* subtle warm gray */
+  --surface:      #ffffff;
+  --surface-2:    #f6f3ec;
+  --ink:          #11110f;   /* near-black, warm */
+  --ink-2:        #2f302d;
+  --ink-muted:    #676a62;
+  --ink-faint:    #9da096;
+  --line:         #e5e1d7;
+  --line-strong:  #ccc7ba;
+  --accent:       #e95622;   /* warm signal orange */
+  --accent-2:     #177d74;   /* quiet technical teal */
+  --accent-ink:   #ffffff;
+  --accent-soft:  #fff0e8;
+  --accent-2-soft:#e8f4f1;
+  --selection:    #ffd9c5;
+  --shadow:       0 1px 2px rgba(15, 15, 14, .04),
+                  0 8px 24px -8px rgba(15, 15, 14, .08);
+  --shadow-lg:    0 1px 2px rgba(15, 15, 14, .04),
+                  0 24px 60px -20px rgba(15, 15, 14, .18);
+
+  /* ── Typography ───────────────────────────────────────── */
+  --font-display: "Fraunces", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --font-body:    "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-40: 2.5rem;
+  --fs-56: clamp(2.5rem, 5vw, 3.8rem);
+  --fs-72: clamp(3rem, 7vw, 5.25rem);
+  --fs-88: clamp(3.25rem, 8vw, 6rem);
+
+  --lh-tight:   1.05;
+  --lh-snug:    1.2;
+  --lh-normal:  1.55;
+  --lh-relaxed: 1.7;
+
+  --tracking-tight:  0;
+  --tracking-tighter:0;
+  --tracking-normal:  0;
+  --tracking-wide:    0;
+  --tracking-widest:  0;
+
+  /* ── Spacing scale (4px base) ─────────────────────────── */
+  --sp-1:  0.25rem;
+  --sp-2:  0.5rem;
+  --sp-3:  0.75rem;
+  --sp-4:  1rem;
+  --sp-5:  1.5rem;
+  --sp-6:  2rem;
+  --sp-7:  3rem;
+  --sp-8:  4rem;
+  --sp-9:  6rem;
+  --sp-10: 8rem;
+  --sp-12: 12rem;
+
+  --section-y: clamp(80px, 12vh, 160px);
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --max-w:  1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius-sm: 5px;
+  --radius:    8px;
+  --radius-lg: 8px;
+
+  /* ── Motion ───────────────────────────────────────────── */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-fast:   180ms;
+  --dur:        320ms;
+  --dur-slow:   600ms;
+  --dur-slower: 900ms;
+
+  --stagger: 80ms;
+
+  /* ── Z-index scale ────────────────────────────────────── */
+  --z-nav:    50;
+  --z-overlay:80;
+  --z-modal:  90;
+}
+
+[data-theme="dark"] {
+  --bg:           #0c0c0b;
+  --bg-alt:       #131312;
+  --surface:      #141413;
+  --surface-2:    #1b1b1a;
+  --ink:          #f4f2ec;
+  --ink-2:        #dcd9d1;
+  --ink-muted:    #9a978e;
+  --ink-faint:    #5a5852;
+  --line:         #232321;
+  --line-strong:  #34332f;
+  --accent:       #ff7a45;
+  --accent-2:     #52c7b8;
+  --accent-ink:   #0c0c0b;
+  --accent-soft:  #2a1810;
+  --accent-2-soft:#102522;
+  --selection:    #4a2614;
+  --shadow:       0 1px 2px rgba(0, 0, 0, .4),
+                  0 8px 24px -8px rgba(0, 0, 0, .6);
+  --shadow-lg:    0 1px 2px rgba(0, 0, 0, .4),
+                  0 24px 60px -20px rgba(0, 0, 0, .8);
+}
+
+/* View transition for theme change (Chrome/Edge only) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out);
+}

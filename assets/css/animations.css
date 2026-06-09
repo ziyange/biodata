@@ -1,0 +1,133 @@
+/* ============================================================
+   animations.css — Keyframes + reveal/transition utilities
+   ============================================================ */
+
+/* ── Reveal (scroll-in) ───────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Honor reduced-motion: snap in, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Hero load-in stagger ─────────────────────────────────── */
+@keyframes heroLine {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero__title .line {
+  display: block;
+  overflow: hidden;
+  opacity: 0;
+  animation: heroLine 900ms var(--ease-out) forwards;
+}
+
+.hero__title .line:nth-child(1) { animation-delay: 220ms; }
+.hero__title .line:nth-child(2) { animation-delay: 320ms; }
+.hero__title .line:nth-child(3) { animation-delay: 420ms; }
+
+/* ── Eyebrow pulse ───────────────────────────────────────── */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .55; transform: scale(.8); }
+}
+
+.eyebrow__dot {
+  animation: pulseDot 2.4s var(--ease-in-out) infinite;
+}
+
+/* ── Scroll line grow ───────────────────────────────────── */
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.hero__scroll-line {
+  animation: scrollLine 2.4s var(--ease-in-out) infinite;
+}
+
+/* ── Project expand (grid-rows trick) ───────────────────── */
+.project__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms var(--ease-out);
+}
+
+.project__body-inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 400ms var(--ease-out) 80ms,
+    transform 500ms var(--ease-out) 80ms;
+}
+
+.project.is-open .project__body {
+  grid-template-rows: 1fr;
+}
+
+.project.is-open .project__body-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project__icon svg {
+  transition: transform 380ms var(--ease-out);
+}
+
+.project.is-open .project__icon svg {
+  transform: rotate(180deg);
+}
+
+/* ── Theme toggle icon swap ──────────────────────────────── */
+.icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+[data-theme="light"] .theme-toggle .icon--moon,
+[data-theme="dark"]  .theme-toggle .icon--sun {
+  display: none;
+}
+
+/* ── Subtle marquee for "scroll" hint (not used heavily) ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
